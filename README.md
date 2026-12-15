@@ -1,65 +1,58 @@
 # Tri-Cities Housing & Career Assistant
 
-Mobile-first, offline-capable web app for tracking **housing applications**, **job leads**, and **documents** in Benton & Franklin Counties (Kennewick, Pasco, Richland, and nearby).
+A free, phone-first app for people in Benton & Franklin Counties (Kennewick, Pasco, Richland and nearby) who are looking for housing, work or both. Built by Via Protego, with **DOROTHY**, Via Protego's AI guardian, to help.
 
-All data is stored in your browser’s **localStorage**. Nothing is sent to a server.
+## What it does
 
-## Quick start (phone)
+- **Home**: a personal greeting, progress rings, your next moves, quick-dial numbers and small celebrations as you make progress.
+- **Housing tracker**: local agencies with status, follow-up dates and notes.
+- **Job tracker**: Tri-Cities employers and WorkSource.
+- **Resume**: upload your resume (stored only on your phone), or build one step by step with examples and tap-to-add skills, then print or save it as a PDF.
+- **Document checklist** and a **zero-income statement** maker.
+- **Ask DOROTHY**: an AI helper for housing steps, job searching, resumes and spotting scams. Shows crisis resources right away when someone may be in danger.
+- **Ask the team**: support tickets read by the Via Protego team. DOROTHY sorts each one and drafts a reply for the team to review, and the team gets an email alert.
+- **Accounts** for users and for the Via Protego team, with a team inbox at `/staff.html`.
+- Works offline for everything except sign-in, chat and tickets. Light and dark mode.
 
-1. Download the full project zip (from the chat or clone after uploading all files).
-2. Open **`index.html`** in Chrome or Samsung Internet.
-3. Optional: **Add to Home screen** for an app-like icon.
+## Privacy, in plain words
 
-The complete app is a single `index.html` (CSS + JS included). Supporting files (`sw.js`, `manifest.webmanifest`) enable offline/PWA behavior when served over HTTPS (e.g. GitHub Pages).
+| Where | What |
+|---|---|
+| Only on your phone | Profile, trackers, checklist, resume builder and the uploaded resume file |
+| Via Protego's server | Your account (name, email, hashed password) and your support tickets |
+| Anthropic (DOROTHY's AI) | What you type to DOROTHY, to get an answer. The server keeps no chat log unless you attach the chat to a ticket. |
 
-## Finish this repo (one-time)
+Alert emails to the team carry no personal details, only a ticket number, category, urgency and a link. People can delete their own account and tickets at any time.
 
-Automated upload could not push the large `index.html` body in one step. To complete the repo:
+## Security highlights
 
-1. Download the project zip from the chat message.
-2. On GitHub: **Add file → Upload files**
-3. Upload at least:
-   - `index.html` (full single-file app)
-   - `sw.js`
-   - `manifest.webmanifest`
-4. Commit to `main`.
+- Passwords are hashed with PBKDF2-SHA256 (100,000 rounds, random salt). Accounts lock for 15 minutes after 5 wrong tries, and each connection has its own attempt limit.
+- Sign-in uses HttpOnly, Secure, SameSite=Strict cookies. The database stores only hashes of session and reset tokens.
+- A strict Content Security Policy is set (no inline scripts), and the server checks that requests come from the app's own address.
+- All text is escaped before display, links are limited to http(s), and imported backups are rebuilt field by field.
+- The AI key lives only on the server, with per-person and whole-app daily caps.
 
-Or locally:
+## Project layout
 
-```bash
-git clone https://github.com/godand1809/tri-cities-housing-career.git
-cd tri-cities-housing-career
-# copy full index.html, sw.js, manifest from the zip over these files
-git add .
-git commit -m "Add full app"
-git push
+```
+public/       the app (HTML, CSS, JS, service worker, team inbox)
+worker/       the Cloudflare Worker: auth, tickets, DOROTHY, email
+migrations/   database tables
+tests/        end-to-end API checks (npm test)
+docs/         DEPLOY.md: step-by-step cloud setup
+brand-kit/    reusable Via Protego / DOROTHY look, chat widget and voice guide
 ```
 
-## Features
+## Get it running
 
-- **Dashboard** — progress stats, next actions, quick-dial contacts
-- **Housing tracker** — Kennewick HA, Pasco HA, Coordinated Entry / CAC, shelters, utility help
-- **Job tracker** — Benton PUD, PNNL, Ben Franklin Transit, Energy Northwest, Hanford-area employers, WorkSource, cities & counties
-- **Checklist** — documents, income, housing, and job prep items
-- **Profile** — name, contact, household, situation
-- **Zero-Income Statement** — generate, copy, or print from your profile
-- **Copy task list** — for Google Tasks or notes
-- **Dark mode** — system preference + toggle
-- **Offline** — service worker after first load
-- **Import / export** — JSON backup
-
-## GitHub Pages
-
-1. **Settings → Pages**
-2. Source: branch `main`, folder `/ (root)`
-3. Open `https://godand1809.github.io/tri-cities-housing-career/`
+See **[docs/DEPLOY.md](docs/DEPLOY.md)**.
 
 ## Disclaimer
 
-Phone numbers, hours, and program status change. Always **call to confirm** waitlists, intake, and forms. This is a personal organizer, not legal advice or an official government service.
+Phone numbers, hours and program status change. Always **call to confirm** waitlists, intake and forms. This is a personal organizer, not legal advice or an official government service.
 
-Crisis: **911** · **988** · **2-1-1** · DV crisis line listed in the app under Housing.
+Crisis: **911** · **988** · **2-1-1** · Domestic violence line: **509-582-9841**
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
