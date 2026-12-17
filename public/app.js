@@ -210,6 +210,13 @@
   const ID_RE = /^[\w-]{1,60}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const s = (v, max = 500) => (typeof v === "string" ? v : v == null ? "" : String(v)).slice(0, max);
+  // Some browsers (private modes, embedded viewers) block storage. Never let that break the app.
+  const store = {
+    get(k, area) { try { return (area === undefined ? localStorage : area).getItem(k); } catch { return null; } },
+    set(k, v, area) { try { (area === undefined ? localStorage : area).setItem(k, v); return true; } catch { return false; } },
+    del(k, area) { try { (area === undefined ? localStorage : area).removeItem(k); } catch {} }
+  };
+  const session = (() => { try { return window.sessionStorage; } catch { return null; } })();
 
   /* ========== State ========== */
   function defaultResume() {
@@ -525,12 +532,12 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
 
   /* ========== Theme ========== */
   function applyTheme() {
-    const t = localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const t = store.get(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.classList.toggle("dark", t === "dark");
     document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0f1615" : "#1c6b62";
   }
   function toggleTheme() {
-    localStorage.setItem(THEME_KEY, document.documentElement.classList.contains("dark") ? "light" : "dark");
+    store.set(THEME_KEY, document.documentElement.classList.contains("dark") ? "light" : "dark");
     applyTheme();
   }
 
@@ -1291,7 +1298,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       if (!confirm("Erase everything saved on this phone, including your resume file?")) return;
       state = defaultState(); saveState();
       try { await FileStore.del("resume"); } catch {}
-      resumeFile = null; sessionStorage.removeItem(CHAT_KEY); chat = [];
+      resumeFile = null; store.del(CHAT_KEY, session); chat = [];
       toast("Erased"); render();
     });
 
@@ -1300,7 +1307,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     if (authForm) authForm.onsubmit = e => { e.preventDefault(); submitAuth(authForm); };
     $("signOut") && ($("signOut").onclick = async () => {
       try { await api.call("/auth/logout", { method: "POST", body: {} }); } catch {}
-      me = null; tickets = null; ticketsWithReply = 0; chat = []; sessionStorage.removeItem(CHAT_KEY);
+      me = null; tickets = null; ticketsWithReply = 0; chat = []; store.del(CHAT_KEY, session);
       toast("Signed out. See you soon 👋"); render();
     });
     $("delAccount") && ($("delAccount").onclick = async () => {
@@ -1341,7 +1348,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
 
   /* ========== DOROTHY chat sheet ========== */
   let chat = [];
-  try { chat = JSON.parse(sessionStorage.getItem(CHAT_KEY) || "[]").filter(m => m && typeof m.content === "string").slice(-40); } catch { chat = []; }
+  try { chat = JSON.parse(store.get(CHAT_KEY, session) || "[]").filter(m => m && typeof m.content === "string").slice(-40); } catch { chat = []; }
   let chatMode = "chat";      // "chat" | "ticket"
   let chatBusy = false;
   let chatCrisis = false;
@@ -1354,7 +1361,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     "What documents do I need to apply?",
     "How do I find work in the Tri-Cities?"
   ];
-  function saveChat() { sessionStorage.setItem(CHAT_KEY, JSON.stringify(chat.slice(-40))); }
+  function saveChat() { store.set(CHAT_KEY, JSON.stringify(chat.slice(-40)), session); }
   function openChat(prefill, mode = "chat") {
     chatMode = mode;
     if (prefill) draft = prefill;
@@ -1386,10 +1393,10 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       document.getElementById("chatSignin").onclick = () => { pendingChat = true; closeChat(); accountMode = "login"; setTab("account"); };
       return;
     }
-    if (!localStorage.getItem(CONSENT_KEY)) {
+    if (!store.get(CONSENT_KEY)) {
       body.innerHTML = `${msgBubble("dorothy", `Hi ${me.name ? me.name.split(" ")[0] : "there"}! Before we talk, one important thing:\n\nWhat you type to me leaves your phone. It goes to Via Protego's secure server and to Anthropic, the company whose AI powers me, so I can answer. We don't keep a copy of our chat unless you attach it to a support ticket.\n\n**Please never share your Social Security number, bank or card details, or passwords with me.**`)}
         <div style="padding-left:42px"><button class="btn" type="button" id="chatConsent">I understand. Let's talk!</button></div>`;
-      document.getElementById("chatConsent").onclick = () => { localStorage.setItem(CONSENT_KEY, "1"); renderSheet(); };
+      document.getElementById("chatConsent").onclick = () => { store.set(CONSENT_KEY, "1"); renderSheet(); };
       return;
     }
     if (chatMode === "ticket") return renderTicketForm(body, foot);
@@ -1484,7 +1491,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     history.replaceState(null, "", location.pathname);
   }
   render();
-  if (!sessionStorage.getItem("tc-seen")) { document.getElementById("fab").classList.add("wiggle"); sessionStorage.setItem("tc-seen", "1"); }
+  if (!store.get("tc-seen", session)) { document.getElementById("fab").classList.add("wiggle"); store.set("tc-seen", "1", session); }
   Promise.all([checkServer(), loadResumeMeta()]).then(() => render());
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
