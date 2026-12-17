@@ -1,0 +1,13 @@
+{
+  "name": "Tri-Cities Housing & Career Assistant",
+  "short_name": "TC Assistant",
+  "description": "Housing, jobs, documents and resume help for Benton & Franklin Counties, with DOROTHY by Via Protego.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#1c6b62",
+  "lang": "en-US",
+  "orientation": "portrait-primary",
+  "icons": [{ "src": "dorothy.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

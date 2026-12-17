@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DOROTHY">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fa595"/>
+      <stop offset="1" stop-color="#17594f"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="#fff4e6"/>
+  <path d="M32 8 L50.5 15 V30.5 C50.5 43 42.5 51.5 32 56 C21.5 51.5 13.5 43 13.5 30.5 V15 Z" fill="url(#dg)"/>
+  <path d="M23.5 30 q3.2 -3.4 6.4 0 M34.1 30 q3.2 -3.4 6.4 0" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <path d="M25 37.5 q7 7 14 0" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <circle cx="22.5" cy="35.5" r="2.2" fill="#f4a27f" opacity=".85"/>
+  <circle cx="41.5" cy="35.5" r="2.2" fill="#f4a27f" opacity=".85"/>
+  <path d="M51 5.5 l1.7 3.6 3.6 1.7 -3.6 1.7 -1.7 3.6 -1.7 -3.6 -3.6 -1.7 3.6 -1.7z" fill="#f2b84b"/>
+</svg>

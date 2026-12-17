@@ -1,0 +1,31 @@
+# Cloudflare Worker: serves the app from ./public and the API under /api/.
+name = "tri-cities-assistant"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tri-cities-assistant"
+# Replace with the id printed by: npx wrangler d1 create tri-cities-assistant
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Public address of the app, used in email links. Example: https://help.viaprotego.com
+APP_URL = ""
+# Sender for alert emails, on a domain you verified with Resend.
+MAIL_FROM = ""
+# Comma-separated Via Protego team addresses that get new-ticket alerts.
+ALERT_EMAILS = ""
+# Spending guards for DOROTHY chat.
+CHAT_DAILY_LIMIT_PER_USER = "40"
+CHAT_DAILY_LIMIT_TOTAL = "1500"
+
+# Secrets (never put these in this file). Set them with:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put RESEND_API_KEY
