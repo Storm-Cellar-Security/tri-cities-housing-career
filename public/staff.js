@@ -1,4 +1,4 @@
-// Via Protego team inbox. Every value from the server is escaped before display.
+// Storm Cellar Security team inbox. Every value from the server is escaped before display.
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -41,7 +41,7 @@
       <div class="card" style="max-width:420px;margin:30px auto">
         <div class="center"><img class="avatar" src="dorothy.svg" alt="" /></div>
         <h2 class="center">Team sign in</h2>
-        <p class="muted center">For Via Protego team members only. Sessions end after 12 hours.</p>
+        <p class="muted center">For Storm Cellar Security team members only. Sessions end after 12 hours.</p>
         <form id="loginForm">
           <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="username" /></label>
           <label class="field"><span>Password</span><input type="password" name="password" required autocomplete="current-password" /></label>
@@ -57,7 +57,7 @@
         const data = await call("/auth/login", { method: "POST", body: f });
         if (data.user.role !== "staff") {
           await call("/auth/logout", { method: "POST", body: {} });
-          return ($("msg").textContent = "This account isn't on the Via Protego team. Ask an admin to add you.");
+          return ($("msg").textContent = "This account isn't on the Storm Cellar Security team. Ask an admin to add you.");
         }
         me = data.user;
         start();
@@ -132,7 +132,7 @@
       </div>
       <div class="card">${messages.map(m => {
         const mine = m.author_role === "staff";
-        const who = m.author_role === "user" ? (t.owner?.name || "Person") : m.author_role === "staff" ? "Via Protego team" : "DOROTHY (automatic)";
+        const who = m.author_role === "user" ? (t.owner?.name || "Person") : m.author_role === "staff" ? "Storm Cellar Security team" : "DOROTHY (automatic)";
         return `<div class="msg ${mine ? "me" : m.author_role === "dorothy" ? "them" : "staff"}"><div class="b"><div class="who" ${mine ? 'style="color:inherit;opacity:.8"' : ""}>${esc(who)} · ${when(m.created_at)}</div>${fmt(m.body)}</div></div>`;
       }).join("")}</div>
       <div class="card">
@@ -184,6 +184,6 @@
       me = data.user;
     } catch { me = null; }
     if (me && me.role === "staff") start();
-    else renderLogin(me ? "This account isn't on the Via Protego team." : "");
+    else renderLogin(me ? "This account isn't on the Storm Cellar Security team." : "");
   })();
 })();

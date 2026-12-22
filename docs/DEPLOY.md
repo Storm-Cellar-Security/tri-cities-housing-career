@@ -21,8 +21,8 @@ Why one Worker for everything: the app and the server share one address, so the 
 |---|---|---|
 | [Cloudflare](https://dash.cloudflare.com/sign-up) | Hosts the app, the server and the database | **Workers Paid plan, $5/month (needed).** Secure password checks take about 13 ms of computing time, over the free plan's 10 ms limit, so sign-ins could fail on the free plan. |
 | [Anthropic Console](https://console.anthropic.com) | DOROTHY's AI (Claude Opus 5.5) | Pay as you go: $4 per million input tokens and $20 per million output tokens. A typical chat reply costs a few cents. Set a monthly spend limit in the Console. |
-| [Resend](https://resend.com) | Sends the email alerts | Has a free tier. You'll need a domain you own (like viaprotego.com) to send to anyone other than yourself. |
-| A domain (optional but recommended) | A friendly address like `help.viaprotego.com` | Whatever your registrar charges |
+| [Resend](https://resend.com) | Sends the email alerts | Has a free tier. You'll need a domain you own (like stormcellarsecurity.com) to send to anyone other than yourself. |
+| A domain (optional but recommended) | A friendly address like `help.stormcellarsecurity.com` | Whatever your registrar charges |
 
 ## Step 1. Get the code onto your computer
 
@@ -64,9 +64,9 @@ npm run db:migrate
 
 In `wrangler.toml`, under `[vars]`:
 
-- `APP_URL`: the address people will use, such as `https://help.viaprotego.com`. Leave it empty until you know it. The app uses its own address until then.
-- `MAIL_FROM`: the sender, such as `DOROTHY <dorothy@viaprotego.com>`. It must use a domain you verified in Resend.
-- `ALERT_EMAILS`: the Via Protego team's addresses, separated by commas.
+- `APP_URL`: the address people will use, such as `https://help.stormcellarsecurity.com`. Leave it empty until you know it. The app uses its own address until then.
+- `MAIL_FROM`: the sender, such as `DOROTHY <dorothy@stormcellarsecurity.com>`. It must use a domain you verified in Resend.
+- `ALERT_EMAILS`: the Storm Cellar Security team's addresses, separated by commas.
 - `CHAT_DAILY_LIMIT_PER_USER` and `CHAT_DAILY_LIMIT_TOTAL`: spending guards for DOROTHY. The defaults are 40 messages per person per day and 1,500 per day for the whole app.
 
 ## Step 5. Add your secret keys
@@ -95,12 +95,12 @@ It prints your address, like `https://tri-cities-assistant.<your-name>.workers.d
 
 To use your own domain instead: Cloudflare dashboard → Workers & Pages → tri-cities-assistant → Settings → Domains & Routes → Add a custom domain. Then put that address in `APP_URL` and deploy again.
 
-## Step 7. Add the Via Protego team
+## Step 7. Add the Storm Cellar Security team
 
 Team members sign up in the app like anyone else. Then you promote each one:
 
 ```bash
-npx wrangler d1 execute tri-cities-assistant --remote --command "UPDATE users SET role='staff' WHERE email='name@viaprotego.com'"
+npx wrangler d1 execute tri-cities-assistant --remote --command "UPDATE users SET role='staff' WHERE email='name@stormcellarsecurity.com'"
 ```
 
 They sign out, sign back in, and open `/staff.html` (also linked from the Me tab). Team sessions end after 12 hours.
@@ -108,7 +108,7 @@ They sign out, sign back in, and open `/staff.html` (also linked from the Me tab
 To remove someone from the team, run the same command with `role='user'`. Then end their sessions:
 
 ```bash
-npx wrangler d1 execute tri-cities-assistant --remote --command "DELETE FROM sessions WHERE user_id=(SELECT id FROM users WHERE email='name@viaprotego.com')"
+npx wrangler d1 execute tri-cities-assistant --remote --command "DELETE FROM sessions WHERE user_id=(SELECT id FROM users WHERE email='name@stormcellarsecurity.com')"
 ```
 
 **Recommended extra lock:** put Cloudflare Access (Cloudflare's free login gate for up to 50 people) in front of the team inbox. Then a stolen team password alone isn't enough. In the Cloudflare dashboard, go to Zero Trust → Access → Applications. Protect `/staff.html` and `/api/staff/*` on your custom domain, and allow only your team's emails. Path-based rules need a custom domain.
