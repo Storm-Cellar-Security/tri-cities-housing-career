@@ -1,6 +1,6 @@
 # Tri-Cities Housing & Career Assistant
 
-> A [Storm Cellar Security](https://github.com/Via-Protego) project. **Status:** in development.
+> A [Storm Cellar Security](https://github.com/Storm-Cellar-Security) project. **Status:** in development.
 
 A free, phone-first app for people in Benton & Franklin Counties (Kennewick, Pasco, Richland and nearby) who are looking for housing, work or both. Built by Storm Cellar Security, with **DOROTHY**, Storm Cellar Security's AI guardian, to help.
 
