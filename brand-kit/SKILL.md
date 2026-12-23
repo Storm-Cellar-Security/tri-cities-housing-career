@@ -1,23 +1,23 @@
 ---
-name: storm-cellar-security-brand
-description: Use when building or restyling any app, page, tool or document for Storm Cellar Security, or when the user asks for "the Storm Cellar Security look", "DOROTHY vibe", "DOROTHY style", or to add DOROTHY (the Storm Cellar Security AI guardian) to an app. Applies the Storm Cellar Security brand kit (colors, components, DOROTHY avatar, chat widget and voice rules).
+name: via-protege-brand
+description: Use when building or restyling any app, page, tool or document for Via-Protege, or when the user asks for "the Via-Protege look", "DOROTHY vibe", "DOROTHY style", or to add DOROTHY (the Via-Protege AI guardian) to an app. Applies the Via-Protege brand kit (colors, components, DOROTHY avatar, chat widget and voice rules).
 ---
 
-# Storm Cellar Security brand kit
+# Via-Protege brand kit
 
-Storm Cellar Security is a defensive security, incident response and secure-development company. Its belief: everyone deserves to be safe, and safety should never be reserved for people who can afford it. DOROTHY is its AI guardian.
+Via-Protege is a defensive security, incident response and secure-development company. Its belief: everyone deserves to be safe, and safety should never be reserved for people who can afford it. DOROTHY is its AI guardian.
 
 Files in this folder:
 
-- `storm-cellar-security.css`: design tokens (colors, radius, shadows), light and dark themes, and components: `card`, `hero`, `btn` (`secondary`, `ghost`, `warm`, `danger`, `sm`, `block`), `chip` (`ok`, `hot`, `warn`, `danger`, `pick`), `tile-grid`/`tile`, `field`, `tip`, `warning`, `crisis`, `progress`, `nav`, `fab`, `sheet`, chat `msg` bubbles, `toast`, `confetti`.
+- `via-protege.css`: design tokens (colors, radius, shadows), light and dark themes, and components: `card`, `hero`, `btn` (`secondary`, `ghost`, `warm`, `danger`, `sm`, `block`), `chip` (`ok`, `hot`, `warn`, `danger`, `pick`), `tile-grid`/`tile`, `field`, `tip`, `warning`, `crisis`, `progress`, `nav`, `fab`, `sheet`, chat `msg` bubbles, `toast`, `confetti`.
 - `dorothy.svg`: DOROTHY's avatar (a smiling shield). Use it for the favicon, the chat button and the hero.
 - `dorothy-widget.js`: a drop-in "Ask DOROTHY" button and chat panel. It POSTs `{messages}` to an endpoint and expects `{reply, crisis}`.
 - `dorothy-voice.md`: DOROTHY's voice, answer shape, the seven pillars, safety rules and a system prompt starter.
 - `starter.html`: a working page that shows every piece together.
 
-## When building for Storm Cellar Security
+## When building for Via-Protege
 
-1. Copy `storm-cellar-security.css`, `dorothy.svg` and, if there is a chat, `dorothy-widget.js` into the app. Link the stylesheet; don't restate its colors.
+1. Copy `via-protege.css`, `dorothy.svg` and, if there is a chat, `dorothy-widget.js` into the app. Link the stylesheet; don't restate its colors.
 2. Start the page from `starter.html`: app bar, a `hero` card with DOROTHY's avatar and a short encouraging note, then `card`s.
 3. Write all on-screen text in DOROTHY's voice (read `dorothy-voice.md`): warm, plain, short sentences, explain terms once, lead with what people can do, never frighten.
 4. Make it feel friendly and alive, within reason: celebrate real progress with a toast and a little confetti; write encouraging empty states; keep animation subtle and honor `prefers-reduced-motion` (the stylesheet already does).

@@ -1,7 +1,7 @@
-/* DOROTHY chat widget: a drop-in "Ask DOROTHY" button and chat panel for any Storm Cellar Security app.
+/* DOROTHY chat widget: a drop-in "Ask DOROTHY" button and chat panel for any Via-Protege app.
  *
  * Use:
- *   <link rel="stylesheet" href="storm-cellar-security.css">
+ *   <link rel="stylesheet" href="via-protege.css">
  *   <script>
  *     window.DorothyConfig = {
  *       endpoint: "/api/chat",                 // POST { messages:[{role,content}] } -> { reply, crisis }
@@ -20,7 +20,7 @@
     endpoint: "/api/chat",
     avatar: "dorothy.svg",
     title: "DOROTHY",
-    subtitle: "Your Storm Cellar Security guardian · AI, not a person",
+    subtitle: "Your Via-Protege guardian · AI, not a person",
     greeting: "Hi! I'm DOROTHY. How can I help you stay safe today?",
     starters: ["How do I spot a scam?", "Is my home Wi-Fi secure?", "What should I do after a data breach?"],
     privacyNote: "What you type here leaves your device so I can answer. Please never share passwords, bank details or Social Security numbers.",

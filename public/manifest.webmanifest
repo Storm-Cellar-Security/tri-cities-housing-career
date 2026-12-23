@@ -1,7 +1,7 @@
 {
   "name": "Tri-Cities Housing & Career Assistant",
   "short_name": "TC Assistant",
-  "description": "Housing, jobs, documents and resume help for Benton & Franklin Counties, with DOROTHY by Storm Cellar Security.",
+  "description": "Housing, jobs, documents and resume help for Benton & Franklin Counties, with DOROTHY by Via-Protege.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

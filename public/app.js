@@ -1,4 +1,4 @@
-/* Tri-Cities Housing & Career Assistant, with DOROTHY by Storm Cellar Security. */
+/* Tri-Cities Housing & Career Assistant, with DOROTHY by Via-Protege. */
 (() => {
 "use strict";
 /* ========== Seed data (public directory info — verify before relying) ========== */
@@ -610,7 +610,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
         </div>
       </div>
       ${winsToday ? `<p class="center"><span class="wins">⭐ ${winsToday} win${winsToday > 1 ? "s" : ""} today. Nice work!</span></p>` : ""}
-      ${ticketsWithReply ? `<div class="card"><div class="between"><div><h3>💌 The Storm Cellar Security team replied</h3><p class="muted">You have ${ticketsWithReply} ticket${ticketsWithReply > 1 ? "s" : ""} with a new reply.</p></div><button class="btn sm" type="button" data-goto="tickets">Read</button></div></div>` : ""}
+      ${ticketsWithReply ? `<div class="card"><div class="between"><div><h3>💌 The Via-Protege team replied</h3><p class="muted">You have ${ticketsWithReply} ticket${ticketsWithReply > 1 ? "s" : ""} with a new reply.</p></div><button class="btn sm" type="button" data-goto="tickets">Read</button></div></div>` : ""}
       <div class="card">
         <div class="between"><h2>Your next moves</h2>
           <button class="btn sm secondary" type="button" id="copyTasks">Copy list</button>
@@ -900,11 +900,11 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     if (online === null) return `<div class="card"><h2>🔐 Account</h2><p class="muted">Checking your connection…</p></div>`;
     if (!me) return `
       <div class="card"><h2>🔐 Your free account</h2>
-        <p class="muted">An account lets you chat with DOROTHY and get help from the Storm Cellar Security team. Your tracker, documents and resume still stay on this phone.</p>
+        <p class="muted">An account lets you chat with DOROTHY and get help from the Via-Protege team. Your tracker, documents and resume still stay on this phone.</p>
         <div class="row"><button class="btn" type="button" data-account="register">Create account</button><button class="btn secondary" type="button" data-account="login">Sign in</button></div></div>`;
     return `
       <div class="card"><h2>🔐 Hi, ${esc(me.name || me.email)}</h2>
-        <p class="muted">Signed in as ${esc(me.email)}${me.role === "staff" ? " · Storm Cellar Security team" : ""}</p>
+        <p class="muted">Signed in as ${esc(me.email)}${me.role === "staff" ? " · Via-Protege team" : ""}</p>
         <div class="row">
           <button class="btn" type="button" data-goto="tickets">💬 My tickets${ticketsWithReply ? ` (${ticketsWithReply} new)` : ""}</button>
           ${me.role === "staff" ? `<a class="btn warm" href="staff.html">Team inbox</a>` : ""}
@@ -946,7 +946,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       <div class="card">
         <h2>🛡️ Your privacy</h2>
         <p class="muted"><b>Stays on this phone:</b> your profile, trackers, checklist, resume and uploaded file.<br>
-        <b>Goes to Storm Cellar Security's server:</b> only what you type to DOROTHY or into a support ticket, plus your account email and name.<br>
+        <b>Goes to Via-Protege's server:</b> only what you type to DOROTHY or into a support ticket, plus your account email and name.<br>
         <b>DOROTHY's AI</b> is provided by Anthropic. Your chat is sent there to get an answer. We don't keep a copy of your chat unless you attach it to a ticket.</p>
       </div>
       <div class="card">
@@ -977,7 +977,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
         <p class="center muted small">New here? <button class="link-btn" type="button" data-account="register">Create a free account</button></p>`,
       register: `
         <h2>Create your free account</h2>
-        <p class="muted">So DOROTHY and the Storm Cellar Security team can help you. No cost, ever.</p>
+        <p class="muted">So DOROTHY and the Via-Protege team can help you. No cost, ever.</p>
         <form id="authForm" data-mode="register" novalidate>
           <label class="field"><span>Your name</span><input type="text" name="name" required autocomplete="name" maxlength="80" value="${esc(state.profile.name)}" /></label>
           <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" maxlength="254" value="${esc(state.profile.email)}" /></label>
@@ -1014,7 +1014,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     return `
       <div class="card">${back}
         <div class="between"><h2>💬 My tickets</h2><button class="btn sm warm" type="button" data-ticket-new="1">+ Ask the team</button></div>
-        <p class="muted">A real person from the Storm Cellar Security team reads every ticket. You'll get an email when they reply.</p>
+        <p class="muted">A real person from the Via-Protege team reads every ticket. You'll get an email when they reply.</p>
       </div>
       ${tickets === null ? `<div class="empty">Loading…</div>` : tickets.length ? `<div class="list">${tickets.map(t => {
         const [label, cls] = STATUS_LABEL[t.status] || [t.status, ""];
@@ -1034,7 +1034,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     const isStaff = role === "staff";
     return `<div class="msg ${isStaff ? "staff" : "them"}">
       ${isStaff ? `<div class="avatar sm" style="display:grid;place-items:center;background:var(--sun);border-radius:50%;font-weight:800">SC</div>` : `<img class="avatar sm" src="dorothy.svg" alt="" />`}
-      <div class="b"><div class="who">${esc(label || (isStaff ? "Storm Cellar Security team" : "DOROTHY"))}</div>${fmtMsg(body)}</div></div>`;
+      <div class="b"><div class="who">${esc(label || (isStaff ? "Via-Protege team" : "DOROTHY"))}</div>${fmtMsg(body)}</div></div>`;
   }
   function crisisBanner() {
     return `<div class="crisis" role="alert"><b>You matter, and help is available right now.</b>
@@ -1387,14 +1387,14 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       return;
     }
     if (!me) {
-      body.innerHTML = `${msgBubble("dorothy", "Hi, I'm DOROTHY, your Storm Cellar Security guardian. 🛡️ I can help with housing steps, job searching, resumes, and spotting scams.\n\nTo keep our conversations private and safe, please sign in or create a free account first.")}
+      body.innerHTML = `${msgBubble("dorothy", "Hi, I'm DOROTHY, your Via-Protege guardian. 🛡️ I can help with housing steps, job searching, resumes, and spotting scams.\n\nTo keep our conversations private and safe, please sign in or create a free account first.")}
         <div class="row" style="padding-left:42px"><button class="btn" type="button" id="chatSignup">Create free account</button><button class="btn secondary" type="button" id="chatSignin">Sign in</button></div>`;
       document.getElementById("chatSignup").onclick = () => { pendingChat = true; closeChat(); accountMode = "register"; setTab("account"); };
       document.getElementById("chatSignin").onclick = () => { pendingChat = true; closeChat(); accountMode = "login"; setTab("account"); };
       return;
     }
     if (!store.get(CONSENT_KEY)) {
-      body.innerHTML = `${msgBubble("dorothy", `Hi ${me.name ? me.name.split(" ")[0] : "there"}! Before we talk, one important thing:\n\nWhat you type to me leaves your phone. It goes to Storm Cellar Security's secure server and to Anthropic, the company whose AI powers me, so I can answer. We don't keep a copy of our chat unless you attach it to a support ticket.\n\n**Please never share your Social Security number, bank or card details, or passwords with me.**`)}
+      body.innerHTML = `${msgBubble("dorothy", `Hi ${me.name ? me.name.split(" ")[0] : "there"}! Before we talk, one important thing:\n\nWhat you type to me leaves your phone. It goes to Via-Protege's secure server and to Anthropic, the company whose AI powers me, so I can answer. We don't keep a copy of our chat unless you attach it to a support ticket.\n\n**Please never share your Social Security number, bank or card details, or passwords with me.**`)}
         <div style="padding-left:42px"><button class="btn" type="button" id="chatConsent">I understand. Let's talk!</button></div>`;
       document.getElementById("chatConsent").onclick = () => { store.set(CONSENT_KEY, "1"); renderSheet(); };
       return;
@@ -1440,7 +1440,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
   function renderTicketForm(body, foot) {
     const cats = [["housing", "🏠 Housing"], ["jobs", "💼 Jobs"], ["resume", "📄 Resume"], ["documents", "🗂️ Documents"], ["safety", "🛡️ Safety or scams"], ["account", "🔐 My account"], ["other", "💬 Something else"]];
     body.innerHTML = `
-      ${msgBubble("dorothy", "I'll pass this to the Storm Cellar Security team. A real person will read it and reply in the app, and you'll get an email when they do.")}
+      ${msgBubble("dorothy", "I'll pass this to the Via-Protege team. A real person will read it and reply in the app, and you'll get an email when they do.")}
       <div class="card" style="animation:none">
         <label class="field"><span>Short subject</span><input type="text" id="tSubject" maxlength="120" placeholder="Example: Need help with a deposit" /></label>
         <label class="field"><span>What's it about?</span><select id="tCat">${cats.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>
