@@ -1,6 +1,6 @@
 # Tri-Cities Housing & Career Assistant
 
-> A [Via-Protege](https://github.com/Storm-Cellar-Security) project. **Status:** in development.
+> A [Via-Protege](https://github.com/Via-Protege) project. **Status:** in development.
 
 A free, phone-first app for people in Benton & Franklin Counties (Kennewick, Pasco, Richland and nearby) who are looking for housing, work or both. Built by Via-Protege, with **DOROTHY**, Via-Protege's AI guardian, to help.
 

@@ -15,7 +15,7 @@ This repo is a free housing and job-search app for Benton and Franklin Counties 
 - Defensive work only. Never scan or test a system without its owner's documented permission.
 - Never commit passwords, API keys, `.env` files or personal data.
 - Never invent clients, prices, reviews, certifications or statistics.
-- The GitHub organization is `github.com/Storm-Cellar-Security`.
+- The GitHub organization is `github.com/Via-Protege`.
 - This app is not a security product. Keep it simple and kind for people under stress.
 - Never promise housing, jobs, money or outcomes. Keep crisis resources easy to find.
 
