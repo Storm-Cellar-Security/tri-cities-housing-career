@@ -1,4 +1,4 @@
-// Support tickets: users open them, DOROTHY triages them, the Via Protego team answers.
+// Support tickets: users open them, DOROTHY triages them, the Via-Protege team answers.
 //
 // Privacy choice: alert emails carry no personal details, only the ticket
 // number, category, urgency and a link. The details stay behind the team login.
@@ -98,7 +98,7 @@ async function createTicket(request, env, ctx) {
         newId("m"),
         ticket.id,
         (crisis ? CRISIS_TEXT + "\n\n" : "") +
-          "Thanks for reaching out. I've passed this to the Via Protego team, and a person will reply here. You'll get an email when they do.",
+          "Thanks for reaching out. I've passed this to the Via-Protege team, and a person will reply here. You'll get an email when they do.",
         now + 1
       )
   );
@@ -154,8 +154,8 @@ async function addMessage(request, env, ctx, id) {
       ctx.waitUntil(
         sendMail(env, {
           to: owner.email,
-          subject: `You have a reply from Via Protego (ticket #${shortId(t.id)})`,
-          text: `The Via Protego team replied to your support ticket.\n\nSign in to read it: ${link}/#tickets\n\n— DOROTHY`,
+          subject: `You have a reply from Via-Protege (ticket #${shortId(t.id)})`,
+          text: `The Via-Protege team replied to your support ticket.\n\nSign in to read it: ${link}/#tickets\n\n— DOROTHY`,
         })
       );
     }

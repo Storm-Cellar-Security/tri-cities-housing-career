@@ -1,4 +1,4 @@
-// Accounts and sign-in for both regular users and the Via Protego team.
+// Accounts and sign-in for both regular users and the Via-Protege team.
 //
 // How passwords are protected:
 // - We never store a password. We store a PBKDF2-SHA256 hash with a random
@@ -129,7 +129,7 @@ export async function requireUser(request, env) {
 }
 export async function requireStaff(request, env) {
   const user = await requireUser(request, env);
-  if (user.role !== "staff") throw new HttpError(403, "This area is for the Via Protego team.");
+  if (user.role !== "staff") throw new HttpError(403, "This area is for the Via-Protege team.");
   return user;
 }
 
@@ -219,7 +219,7 @@ async function forgot(request, env, ctx) {
           `Someone asked to reset the password for this account.\n\n` +
           `If it was you, open this link within 30 minutes:\n${link}\n\n` +
           `If it wasn't you, you can ignore this email. Your password has not changed.\n\n` +
-          `— DOROTHY, for the Via Protego team`,
+          `— DOROTHY, for the Via-Protege team`,
       })
     );
   }
