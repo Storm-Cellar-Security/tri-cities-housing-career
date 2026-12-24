@@ -161,6 +161,13 @@
 
   const H_STATUS = ["Not started", "Researching", "Applied", "Waitlisted", "Interview / appt", "Active help", "Closed"];
   const J_STATUS = ["Not started", "Researching", "Applied", "Interview", "Offer", "Closed"];
+  // Extra fields on job cards. They save on this device with the status and follow-up date.
+  const JOB_FIELDS = [
+    { key: "dateApplied", label: "Date applied", type: "date" },
+    { key: "jobRef", label: "Job link or requisition ID", max: 500, hint: "Paste the link or the job number" },
+    { key: "contact", label: "Contact person", max: 120, hint: "Name, phone or email" },
+    { key: "resumeUsed", label: "Resume version used", max: 120, hint: "Example: Warehouse resume, December" }
+  ];
   const SITUATIONS = ["", "Looking for housing", "At risk of homelessness", "Experiencing homelessness", "Housed — seeking better option", "Other"];
   const CITIES = ["", "Kennewick", "Pasco", "Richland", "West Richland", "Prosser", "Other Benton/Franklin", "Outside area"];
   const BIG_STEPS = ["Applied", "Waitlisted", "Interview / appt", "Active help", "Interview", "Offer"];
@@ -241,7 +248,7 @@
       household: Math.min(20, Math.max(1, parseInt(p.household, 10) || 1)),
       income: s(p.income, 1000), zeroIncome: !!p.zeroIncome, notes: s(p.notes, 1000)
     };
-    const tracks = (obj, statuses) => {
+    const tracks = (obj, statuses, fields = []) => {
       const out = {};
       if (obj && typeof obj === "object") for (const [k, v] of Object.entries(obj)) {
         if (!ID_RE.test(k) || !v || typeof v !== "object") continue;
@@ -250,11 +257,12 @@
           followUp: DATE_RE.test(v.followUp || "") ? v.followUp : "",
           notes: s(v.notes, 2000)
         };
+        for (const f of fields) out[k][f.key] = f.type === "date" ? (DATE_RE.test(v[f.key] || "") ? v[f.key] : "") : s(v[f.key], f.max);
       }
       return out;
     };
     d.housing = tracks(raw.housing, H_STATUS);
-    d.jobs = tracks(raw.jobs, J_STATUS);
+    d.jobs = tracks(raw.jobs, J_STATUS, JOB_FIELDS);
     const checkIds = new Set(CHECKS.map(c => c.id));
     if (raw.checks && typeof raw.checks === "object") for (const [k, v] of Object.entries(raw.checks)) if (checkIds.has(k)) d.checks[k] = !!v;
     const custom = (arr, prefix) => (Array.isArray(arr) ? arr.slice(0, 100) : []).filter(x => x && typeof x === "object" && x.name).map((x, i) => ({
@@ -360,7 +368,7 @@
     confetti(big ? 70 : 28);
   }
   function hTrack(id) { return state.housing[id] || { status: "Not started", followUp: "", notes: "" }; }
-  function jTrack(id) { return state.jobs[id] || { status: "Not started", followUp: "", notes: "" }; }
+  function jTrack(id) { return state.jobs[id] || { status: "Not started", followUp: "", notes: "", dateApplied: "", jobRef: "", contact: "", resumeUsed: "" }; }
   function allHousing() { return [...HOUSING, ...state.customHousing]; }
   function allJobs() { return [...JOBS, ...state.customJobs]; }
   function isDue(tr) { return tr.followUp && tr.followUp <= todayISO() && tr.status !== "Closed"; }
@@ -672,6 +680,9 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
           <label class="field"><span>Follow-up date</span>
             <input type="date" data-follow="${kind}:${esc(x.id)}" value="${esc(tr.followUp)}" />
           </label>
+          ${kind === "j" ? JOB_FIELDS.map(f => `<label class="field"><span>${esc(f.label)}</span>
+            <input type="${f.type || "text"}" data-track="j:${esc(x.id)}:${f.key}" value="${esc(tr[f.key])}"${f.max ? ` maxlength="${f.max}" placeholder="${esc(f.hint)}"` : ""} />
+          </label>`).join("") : ""}
           <label class="field"><span>Notes</span>
             <textarea data-notes="${kind}:${esc(x.id)}" rows="2" placeholder="Who you talked to, what they said…">${esc(tr.notes)}</textarea>
           </label>
@@ -1172,6 +1183,11 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       render(id);
     });
     document.querySelectorAll("[data-follow]").forEach(el => el.onchange = () => { const [k, id] = el.dataset.follow.split(":"); updateTrack(k, id, { followUp: el.value }); toast("Follow-up date saved"); });
+    document.querySelectorAll("[data-track]").forEach(el => el.onchange = () => {
+      const [k, id, key] = el.dataset.track.split(":");
+      updateTrack(k, id, { [key]: el.value });
+      toast(`${JOB_FIELDS.find(f => f.key === key).label} saved`);
+    });
     document.querySelectorAll("[data-notes]").forEach(el => el.onchange = () => { const [k, id] = el.dataset.notes.split(":"); updateTrack(k, id, { notes: el.value.slice(0, 2000) }); toast("Notes saved"); });
     document.querySelectorAll("[data-del]").forEach(el => el.onclick = () => {
       const [k, id] = el.dataset.del.split(":");
