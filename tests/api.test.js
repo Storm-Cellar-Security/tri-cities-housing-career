@@ -47,7 +47,8 @@ test("sign up, sign in, sign out", async () => {
   assert.equal(r.data.user.email, email);
   assert.equal(r.data.user.role, "user");
   r = await a("/api/auth/register", { method: "POST", body: { email, name: "Again", password: "another long passphrase" } });
-  assert.equal(r.status, 409, "duplicate refused");
+  assert.equal(r.status, 400, "duplicate refused");
+  assert.doesNotMatch(r.data.error || "", /already exists/, "duplicate reply stays generic");
   await a("/api/auth/logout", { method: "POST", body: {} });
   r = await a("/api/auth/me");
   assert.equal(r.data.user, null);

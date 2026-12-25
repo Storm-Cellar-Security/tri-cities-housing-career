@@ -956,7 +956,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       </div>
       <div class="card">
         <h2>🛡️ Your privacy</h2>
-        <p class="muted"><b>Stays on this phone:</b> your profile, trackers, checklist, resume and uploaded file.<br>
+        <p class="muted"><b>Stays on this phone:</b> your profile, trackers, checklist, resume and uploaded file. These are saved in your browser without encryption, so anyone who can open this browser can see them. On a shared phone, erase them when you're done.<br>
         <b>Goes to Via-Protege's server:</b> only what you type to DOROTHY or into a support ticket, plus your account email and name.<br>
         <b>DOROTHY's AI</b> is provided by Anthropic. Your chat is sent there to get an answer. We don't keep a copy of your chat unless you attach it to a ticket.</p>
       </div>
@@ -1324,6 +1324,13 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     $("signOut") && ($("signOut").onclick = async () => {
       try { await api.call("/auth/logout", { method: "POST", body: {} }); } catch {}
       me = null; tickets = null; ticketsWithReply = 0; chat = []; store.del(CHAT_KEY, session);
+      if (confirm("Also erase your profile, trackers and resume saved on this phone? Choose this on a shared or borrowed device.")) {
+        state = defaultState(); saveState();
+        try { await FileStore.del("resume"); } catch {}
+        resumeFile = null;
+        toast("Signed out and erased from this phone"); render();
+        return;
+      }
       toast("Signed out. See you soon 👋"); render();
     });
     $("delAccount") && ($("delAccount").onclick = async () => {

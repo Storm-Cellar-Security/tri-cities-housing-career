@@ -24,6 +24,8 @@ A free, phone-first app for people in Benton & Franklin Counties (Kennewick, Pas
 | Via-Protege's server | Your account (name, email, hashed password) and your support tickets |
 | Anthropic (DOROTHY's AI) | What you type to DOROTHY, to get an answer. The server keeps no chat log unless you attach the chat to a ticket. |
 
+What stays on your phone is kept in the browser's storage (localStorage and IndexedDB) and is **not encrypted**. Anyone who can open the browser on that phone can read it. On a shared or borrowed phone, use **Erase** in the app, or say yes to erasing when you sign out.
+
 Alert emails to the team carry no personal details, only a ticket number, category, urgency and a link. People can delete their own account and tickets at any time.
 
 ## Security highlights

@@ -141,10 +141,14 @@ async function register(request, env) {
   const email = cleanEmail(body.email);
   const name = text(body.name, "your name", { max: 80 });
   const password = cleanPassword(body.password, email);
-  const exists = await env.DB.prepare("SELECT 1 FROM users WHERE email = ?").bind(email).first();
-  if (exists) throw new HttpError(409, "An account with that email already exists. Try signing in.");
-  const user = { id: newId("u"), email, name, role: "user" };
+  // Hash first so a taken email takes as long as a new one, and answer with a
+  // generic message that doesn't say whether the email is registered.
   const h = await hashPassword(password);
+  const exists = await env.DB.prepare("SELECT 1 FROM users WHERE email = ?").bind(email).first();
+  if (exists) {
+    throw new HttpError(400, "We couldn't create an account with those details. If you already have one, try signing in or resetting your password.");
+  }
+  const user = { id: newId("u"), email, name, role: "user" };
   await env.DB.prepare(
     "INSERT INTO users (id, email, name, role, pw_hash, pw_salt, pw_iter, created_at) VALUES (?, ?, ?, 'user', ?, ?, ?, ?)"
   )
