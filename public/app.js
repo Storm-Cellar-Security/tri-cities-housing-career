@@ -201,6 +201,21 @@
     "Showed up on time and covered extra shifts when needed"
   ];
 
+  /* ========== Crisis screen ========== */
+  // The same keyword screen the server runs (worker/dorothy.js). Running it here too
+  // means the 911 / 988 / DV banner shows even when the phone is offline or the
+  // server or AI is down. Keep the two lists the same: tests/crisis.test.js checks.
+  const CRISIS_PATTERNS = [
+    /\bsuicid/i, /\bkill (?:my ?self|myself)\b/i, /\bend (?:my|it all)\b.*\b(?:life|all)\b/i, /\bwant to die\b/i,
+    /\bself[- ]?harm/i, /\bhurt(?:ing)? myself\b/i, /\boverdos/i, /\bno reason to live\b/i,
+    /\b(?:he|she|they|partner|boyfriend|girlfriend|husband|wife) (?:hits?|beats?|chok\w*|hurts?) me\b/i,
+    /\bdomestic (?:violence|abuse)\b/i, /\bnot safe at home\b/i, /\b(?:being|been) (?:abused|assaulted|raped)\b/i,
+    /\bsexual(?:ly)? assault/i, /\bthreaten\w* to kill\b/i, /\bafraid for my life\b/i,
+  ];
+  function looksLikeCrisis(text) {
+    return CRISIS_PATTERNS.some(re => re.test(text));
+  }
+
   /* ========== Safety helpers ========== */
   // Every piece of text that came from a person, a file or the network goes through esc()
   // before it is placed on the page, so it can only ever show up as text.
@@ -479,7 +494,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       try { data = await res.json(); } catch {}
       if (!res.ok) {
         if (res.status === 401 && me && path !== "/auth/login") { me = null; renderNav(); }
-        throw Object.assign(new Error(data?.error || "Something went wrong. Please try again."), { status: res.status });
+        throw Object.assign(new Error(data?.error || "Something went wrong. Please try again."), { status: res.status, data });
       }
       return data;
     }
@@ -1449,6 +1464,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
     const text = draft.trim();
     if (!text || chatBusy) return;
     chat.push({ role: "user", content: text.slice(0, 4000) });
+    if (looksLikeCrisis(text)) chatCrisis = true; // show help now, before the server answers
     draft = ""; chatBusy = true; saveChat(); renderSheet();
     try {
       const res = await api.call("/chat", { method: "POST", body: { messages: chat.slice(-20) } });
@@ -1456,6 +1472,7 @@ Disclaimer: This is a personal worksheet template, not legal advice. Agencies ma
       if (res.crisis) chatCrisis = true;
     } catch (e) {
       chat.push({ role: "assistant", content: e.message || "Something went wrong. Please try again." });
+      if (e.data?.crisis) chatCrisis = true;
       if (e.status === 401) { me = null; }
     }
     chatBusy = false; saveChat(); renderSheet();
