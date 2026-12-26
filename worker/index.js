@@ -28,8 +28,15 @@ async function chat(request, env) {
       limited: true,
     });
   }
-  const reply = await chatReply(env, messages);
-  return json({ reply, crisis });
+  try {
+    const reply = await chatReply(env, messages);
+    return json({ reply, crisis });
+  } catch (err) {
+    // Keep the crisis flag even when the AI call fails, so the app still shows
+    // 911, 988 and the DV line. The keyword screen above doesn't need the AI.
+    if (err instanceof HttpError) return json({ error: err.message, crisis }, err.status);
+    throw err;
+  }
 }
 
 export default {

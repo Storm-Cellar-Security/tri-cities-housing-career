@@ -41,29 +41,76 @@ function forStaff(t) {
   return { ...forUser(t), urgency: t.urgency, ai_summary: t.ai_summary, ai_suggested_reply: t.ai_suggested_reply };
 }
 
-async function triageAndAlert(env, request, ticket, bodyText) {
-  const result = await triageTicket(env, { subject: ticket.subject, category: ticket.category, body: bodyText });
+// Cloudflare cancels background work 30 seconds after the reply is sent, so the
+// alert email must never wait on the AI for long. A possible crisis alerts the team
+// at once. Other tickets wait up to 20 seconds for DOROTHY's sorting, then the
+// email goes out either way.
+const ALERT_WAIT_MS = 20_000;
+const TIMED_OUT = Symbol("timed out");
+
+function waitAtMost(promise, ms) {
+  let timer;
+  const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(TIMED_OUT), ms); });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+// The keyword screen can raise urgency; the AI can raise it too, but never lower a crisis.
+function applyTriage(ticket, result) {
   let urgency = ticket.urgency;
   let category = ticket.category;
   if (result) {
-    // The keyword screen can raise urgency; the AI can raise it too, but never lower a crisis.
     if (RANK[result.urgency] > RANK[urgency]) urgency = result.urgency;
     if (category === "other") category = result.category;
-    await env.DB.prepare("UPDATE tickets SET ai_summary = ?, ai_suggested_reply = ?, urgency = ?, category = ? WHERE id = ?")
-      .bind(result.summary.slice(0, 2000), result.suggested_reply.slice(0, 4000), urgency, category, ticket.id)
-      .run();
   }
+  return { urgency, category };
+}
+
+async function saveTriage(env, ticket, result) {
+  const { urgency, category } = applyTriage(ticket, result);
+  await env.DB.prepare("UPDATE tickets SET ai_summary = ?, ai_suggested_reply = ?, urgency = ?, category = ? WHERE id = ?")
+    .bind(result.summary.slice(0, 2000), result.suggested_reply.slice(0, 4000), urgency, category, ticket.id)
+    .run();
+}
+
+async function sendAlert(env, request, ticket, result, stillSorting) {
+  const { urgency, category } = applyTriage(ticket, result);
   const urgent = urgency === "crisis" || urgency === "high";
+  const aiLine = result
+    ? `DOROTHY has drafted a reply for you to review.\n`
+    : stillSorting
+      ? `DOROTHY is still sorting this one. Her summary and draft will show in the team inbox when ready.\n`
+      : `No AI summary (DOROTHY not connected).\n`;
   await sendMail(env, {
     to: teamAddresses(env),
     subject: `${urgency === "crisis" ? "URGENT (possible crisis) " : urgent ? "URGENT " : ""}New ticket #${shortId(ticket.id)} · ${category}`,
     text:
       `A new support ticket is waiting.\n\n` +
       `Ticket: #${shortId(ticket.id)}\nCategory: ${category}\nUrgency: ${urgency}\n` +
-      (result ? `DOROTHY has drafted a reply for you to review.\n` : `No AI summary (DOROTHY not connected).\n`) +
+      aiLine +
       `\nOpen the team inbox: ${appUrl(env, request)}/staff.html#${ticket.id}\n\n` +
       `Details are only shown after you sign in, to keep the person's information private.`,
   });
+}
+
+async function triageAndAlert(env, request, ticket, bodyText) {
+  // triageTicket never throws; it returns null when the AI is unavailable.
+  const triage = triageTicket(env, { subject: ticket.subject, category: ticket.category, body: bodyText });
+  let result = null;
+  let stillSorting = false;
+  if (ticket.urgency === "crisis") {
+    stillSorting = Boolean(env.ANTHROPIC_API_KEY);
+  } else {
+    const first = await waitAtMost(triage, ALERT_WAIT_MS);
+    if (first === TIMED_OUT) stillSorting = true;
+    else result = first;
+  }
+  if (result) await saveTriage(env, ticket, result);
+  await sendAlert(env, request, ticket, result, stillSorting);
+  if (result || !stillSorting) return;
+  // DOROTHY was slow: save her summary and draft when they arrive. This may be cut
+  // off at the 30-second limit, but the ticket and the alert are already safe.
+  const late = await triage;
+  if (late) await saveTriage(env, ticket, late);
 }
 
 async function createTicket(request, env, ctx) {
